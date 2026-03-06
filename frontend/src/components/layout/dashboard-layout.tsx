@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Book, MessageSquare, LogOut, Menu, User } from "lucide-react";
+import { Book, MessageSquare, LogOut, Menu, User, LayoutDashboard, TrendingUp, Users, Settings, BarChart3 } from "lucide-react";
+import { mockAuth } from "@/lib/mock-auth";
 import Breadcrumb from "@/components/ui/breadcrumb";
 
 export default function DashboardLayout({
@@ -16,6 +17,7 @@ export default function DashboardLayout({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    // Check authentication using mock auth
     const token = localStorage.getItem("token");
     if (!token) {
       router.push("/login");
@@ -23,11 +25,16 @@ export default function DashboardLayout({
   }, [router]);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    mockAuth.logout();
     router.push("/login");
   };
 
   const navigation = [
+    { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Pipeline", href: "/dashboard/pipeline", icon: TrendingUp },
+    { name: "Leads", href: "/dashboard/leads", icon: Users },
+    { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+    { name: "Settings", href: "/dashboard/settings", icon: Settings },
     { name: "Knowledge Base", href: "/dashboard/knowledge", icon: Book },
     { name: "Chat", href: "/dashboard/chat", icon: MessageSquare },
     { name: "API Keys", href: "/dashboard/api-keys", icon: User },
@@ -63,7 +70,7 @@ export default function DashboardLayout({
                 alt="Logo"
                 className="w-16 h-16 rounded-lg"
               />
-              RAG Web UI
+              AI Lead Assistant
             </Link>
           </div>
 

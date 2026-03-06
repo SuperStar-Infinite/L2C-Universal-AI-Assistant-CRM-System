@@ -34,7 +34,7 @@ async def startup_event():
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to RAG Web UI API"}
+    return {"message": "Welcome to Universal AI Lead-Assistant System API"}
 
 
 @app.get("/api/health")

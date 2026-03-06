@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { api, ApiError } from "@/lib/api";
-
-interface LoginResponse {
-  access_token: string;
-  token_type: string;
-}
+import { mockAuth } from "@/lib/mock-auth";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -25,24 +20,11 @@ export default function LoginPage() {
     const password = formData.get("password");
 
     try {
-      const formUrlEncoded = new URLSearchParams();
-      formUrlEncoded.append("username", username as string);
-      formUrlEncoded.append("password", password as string);
-
-      const data = await api.post("/api/auth/token", formUrlEncoded, {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      });
-
-      localStorage.setItem("token", data.access_token);
+      // Use mock auth for frontend-only development
+      await mockAuth.login(username as string, password as string);
       router.push("/dashboard");
     } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError("Login failed");
-      }
+      setError(err instanceof Error ? err.message : "Login failed");
     } finally {
       setLoading(false);
     }
@@ -54,7 +36,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-lg shadow-md p-8 space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-bold text-gray-900">
-              Welcome To RAG Web UI
+              Welcome To Universal AI Lead-Assistant System
             </h1>
             <p className="mt-2 text-sm text-gray-600">
               Please sign in to continue

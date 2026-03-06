@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { api, ApiError } from "@/lib/api";
+import { mockAuth } from "@/lib/mock-auth";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -88,19 +88,13 @@ export default function RegisterPage() {
     }
 
     try {
-      await api.post("/api/auth/register", {
-        username,
-        email,
-        password,
-      });
-
-      router.push("/login");
+      // Use mock auth for frontend-only development
+      await mockAuth.register(username, email, password);
+      
+      // Redirect to dashboard after successful registration
+      router.push("/dashboard");
     } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError("Registration failed");
-      }
+      setError(err instanceof Error ? err.message : "Registration failed");
     }
   };
 
@@ -110,7 +104,7 @@ export default function RegisterPage() {
         <div className="bg-white rounded-lg shadow-md p-8 space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-bold text-gray-900">
-              Welcome To RAG Web UI
+              Welcome To Universal AI Lead-Assistant System
             </h1>
             <p className="mt-2 text-sm text-gray-600">
               Create your account to get started
